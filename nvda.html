@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVDA Q3 FY2027 Earnings Breakdown | EarningsKoala.ai</title>
+  <meta name="description" content="Interactive breakdown of NVIDIA's Q3 FY2027 earnings call: $20B Vera Rubin ramp, CEO transition, $390B commitments, and 8 analyst Q&A audits." />
+
+  <meta property="og:title" content="NVIDIA Q3 Earnings Call: $20B Rubin Ramp, CEO Transition & $390B Commitments" />
+  <meta property="og:description" content="Explore the interactive topic map, management tone shift, and every analyst question audited." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NVIDIA Q3 Earnings Call: Interactive Breakdown" />
+  <meta name="twitter:description" content="Explore the interactive topic map, management tone shift, and every analyst question audited." />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #111827;
+      --card-inner: #161f30;
+      --border: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --bull: #10b981;
+      --bull-bg: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --bear: #f43f5e;
+      --bear-bg: rgba(244, 63, 94, 0.14);
+      --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px 16px 60px;
+      line-height: 1.5;
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .brand-sub { color: #6b7280; font-weight: 400; font-size: 13px; margin-left: 6px; }
+    @media (max-width: 600px) { .brand-sub { display: none; } }
+
+    .nav-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .nav-cta:hover { opacity: 0.9; }
+
+    .ticker-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+    .ticker-bar::-webkit-scrollbar { display: none; }
+
+    .ticker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      transition: 0.15s;
+    }
+    .ticker-pill.live {
+      background: var(--bull-bg);
+      border-color: var(--bull);
+      color: #fff;
+    }
+    .ticker-pill.available {
+      border-color: #374151;
+      color: #e5e7eb;
+    }
+    .ticker-pill:not(.live):hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .live-dot { width: 7px; height: 7px; background: var(--bull); border-radius: 50%; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .label-free { color: var(--bull); background: var(--bull-bg); }
+    .label-deep { color: var(--accent); background: var(--accent-bg); }
+
+    h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    h2 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    @media (max-width: 600px) {
+      h1 { font-size: 20px; }
+      .card { padding: 16px !important; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill {
+      background: #1f2937;
+      color: #d1d5db;
+      border: 1px solid #374151;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .pill:hover { border-color: var(--accent); color: #fff; }
+    .pill.active { background: var(--accent-bg); border-color: var(--accent); color: #fff; font-weight: 600; }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .badge.bull { color: var(--bull); background: var(--bull-bg); }
+    .badge.warn { color: var(--warn); background: var(--warn-bg); }
+    .badge.bear { color: var(--bear); background: var(--bear-bg); }
+    .badge.neutral { color: #d1d5db; background: #1f2937; }
+
+    blockquote {
+      background: rgba(255,255,255,0.03);
+      border-left: 3px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #e5e7eb;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .speaker { margin-top: 6px; font-size: 12px; font-style: normal; font-weight: 600; color: var(--accent); }
+
+    .section-divider { margin: 34px 0 22px; padding-top: 24px; border-top: 1px dashed #374151; }
+
+    .div-stats { display: flex; gap: 12px; margin-bottom: 14px; }
+    .stat-box { flex: 1; background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 22px; font-weight: 800; margin-top: 2px; }
+
+    .qa-list { max-height: 440px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
+    .qa-item { background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 14px; cursor: pointer; transition: 0.15s; }
+    .qa-item:hover { border-color: #4b5563; }
+    .qa-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .qa-analyst { font-size: 13px; font-weight: 700; color: #f3f4f6; }
+    .qa-firm { color: var(--muted); font-weight: 400; }
+    .qa-q { font-size: 13px; color: #d1d5db; }
+    .qa-details { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .qa-item.open .qa-details { display: block; }
+    .qa-reason { font-size: 12px; color: var(--muted); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .kpi-card { background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; transition: 0.15s; }
+    .kpi-card:hover { border-color: var(--accent); }
+    .kpi-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .kpi-name { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .kpi-quote { display: none; }
+    .kpi-card.open .kpi-quote { display: block; }
+    .kpi-hint { font-size: 11px; color: var(--accent); }
+    .kpi-card.open .kpi-hint { display: none; }
+
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: 32px;
+    }
+    .cta-banner h2 { font-size: 22px; margin-bottom: 8px; }
+    .cta-banner p { color: #d1d5db; font-size: 14px; max-width: 560px; margin: 0 auto 20px; }
+    .cta-btn-lg {
+      display: inline-block;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+    }
+
+    footer { text-align: center; color: #6b7280; font-size: 12px; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <div class="brand">EarningsKoala<span>.ai</span><span class="brand-sub">| S&amp;P 500 Earnings Intelligence</span></div>
+      <a class="nav-cta" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">Get All S&amp;P 500 Calls →</a>
+    </nav>
+
+    <div class="ticker-bar">
+      <a class="ticker-pill available" href="index.html">AAPL (Free)</a>
+      <span class="ticker-pill live"><span class="live-dot"></span> NVDA (Free Sample)</span>
+      <a class="ticker-pill" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">🔒 MSFT</a>
+      <a class="ticker-pill" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">🔒 AMZN</a>
+      <a class="ticker-pill" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">🔒 META</a>
+      <a class="ticker-pill" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">🔒 TSLA</a>
+      <a class="ticker-pill" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">🔒 GOOGL</a>
+      <a class="ticker-pill" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">+ 492 S&amp;P 500 Tickers →</a>
+    </div>
+
+    <span class="section-label label-free">Live Interactive Sample • NVDA Q3 FY2027 • Nov 17, 2026</span>
+    <h1>1. What NVIDIA Management Emphasized</h1>
+    <p class="subtitle">Bubble size &amp; height = mention frequency. Horizontal position = sentiment (-10 to +10). Hover or tap any bubble to read the quote.</p>
+
+    <div class="card">
+      <div style="position: relative; height: 350px; width: 100%;">
+        <canvas id="topicChart"></canvas>
+      </div>
+    </div>
+
+    <div class="pills" id="topicPills"></div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <div style="font-size:18px; font-weight:700;" id="spotTitle"></div>
+        <div style="display:flex; gap:8px;">
+          <span class="badge neutral" id="spotMentions"></span>
+          <span class="badge" id="spotSentiment"></span>
+        </div>
+      </div>
+      <p style="color:#e5e7eb; font-size:14px;" id="spotTakeaway"></p>
+      <blockquote>
+        <span id="spotQuote"></span>
+        <div class="speaker" id="spotSpeaker"></div>
+      </blockquote>
+    </div>
+
+    <div class="section-divider">
+      <span class="section-label label-deep">Deep-Dive Analytics • NVDA Q3 FY2027</span>
+      <h1>Behind the Script: Tone Shifts, Analyst Pushback &amp; Guidance</h1>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>2. Prepared Remarks vs. Q&amp;A Tone Shift</h2>
+        <p class="subtitle">Scripted opening remarks vs. unscripted analyst Q&amp;A (-10 to +10).</p>
+        <div class="div-stats">
+          <div class="stat-box">
+            <div class="stat-label">Prepared Remarks</div>
+            <div class="stat-val" style="color: var(--bull);">+7 / 10</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Q&amp;A Session</div>
+            <div class="stat-val" style="color: var(--warn);">+4 / 10</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Tone Drop</div>
+            <div class="stat-val" style="color: var(--bear);">-3 pts</div>
+          </div>
+        </div>
+        <div style="position: relative; height: 150px; width: 100%; margin-bottom: 14px;">
+          <canvas id="divergenceChart"></canvas>
+        </div>
+        <p style="font-size: 13px; color: #d1d5db; background: var(--card-inner); padding: 12px; border-radius: 10px; border: 1px solid var(--border);">
+          After Chairman Harvey Jones addressed Jensen Huang's resignation, Interim CEO Colette Kress delivered an upbeat operational update ($116B revenue, $20B Rubin ramp, FY28 growth raised to 75%). In Q&amp;A, the tone cooled as analysts pressed on conditional neocloud guarantees, custom ASIC margin pressure, and export controls.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>3. Analyst Q&amp;A Audit Breakdown</h2>
+        <p class="subtitle">8 analyst questions scored (Note: Board banned questions on Jensen's exit).</p>
+        <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:14px;">
+          <div style="position: relative; height: 170px; width: 170px; flex-shrink:0;">
+            <canvas id="qaDoughnutChart"></canvas>
+          </div>
+          <div style="flex:1; min-width:160px; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; justify-content:space-between; font-size:13px;">
+              <span><span style="color:var(--bull);">●</span> Direct Answer</span><strong>4 (50%)</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:13px;">
+              <span><span style="color:var(--warn);">●</span> Partial Answer</span><strong>4 (50%)</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:13px;">
+              <span><span style="color:var(--bear);">●</span> Deflected</span><strong>0 (0%)</strong>
+            </div>
+          </div>
+        </div>
+        <p style="font-size: 12px; color: var(--muted);">Filter and click any question in the audit log below to inspect the exact executive quote.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2>Analyst Q&amp;A Audit Log (8 Exchanges)</h2>
+        <div class="pills" style="margin-bottom:0;" id="qaFilters">
+          <button class="pill active" onclick="filterQA('All', this)">All (8)</button>
+          <button class="pill" onclick="filterQA('Partial Answer', this)">Partial (4)</button>
+          <button class="pill" onclick="filterQA('Direct Answer', this)">Direct (4)</button>
+        </div>
+      </div>
+      <div class="qa-list" id="qaList"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2>4. Q4 FY27 &amp; FY28 Guidance Matrix</h2>
+          <p class="subtitle" style="margin-bottom:0;">Click any metric card to verify the exact verbatim quote from the call.</p>
+        </div>
+        <div class="pills" style="margin-bottom:0;">
+          <button class="pill active" onclick="filterKPI('All', this)">All (8)</button>
+          <button class="pill" onclick="filterKPI('Raised', this)">Raised (5)</button>
+          <button class="pill" onclick="filterKPI('Lowered', this)">Lowered (1)</button>
+          <button class="pill" onclick="filterKPI('Maintained', this)">Maintained (2)</button>
+        </div>
+      </div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+    </div>
+
+    <div class="cta-banner">
+      <h2>Want this breakdown for every S&amp;P 500 earnings call?</h2>
+      <p>Stop reading 10,000-word transcripts. Get interactive topic maps, Q&amp;A dodge audits, and guidance trackers for all 500 S&amp;P companies every quarter.</p>
+      <a class="cta-btn-lg" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">Join Early Access ($9/mo) →</a>
+    </div>
+
+    <footer>
+      Informational data visualization only — not investment or financial advice. Source: NVIDIA Corp. Q3 FY2027 Earnings Call Transcript.
+    </footer>
+  </div>
+
+  <script>
+    const topics = [
+      { topic: "Vera Rubin & Growth", mention_count: 26, sentiment_score: 9, key_takeaway: "Rubin generated nearly $20B in its first quarter of production shipments, prompting management to raise FY28 revenue growth outlook to ~75%.", verbatim_quote: "In its first quarter of production shipments, the Rubin platform generated nearly $20 billion in revenue, making it the fastest product ramp in NVIDIA's history.", speaker: "Colette Kress, Interim CEO & CFO" },
+      { topic: "Supply & $390B Commitments", mention_count: 22, sentiment_score: 5, key_takeaway: "Demand continues to outpace supply, driving purchase commitments up to $390B and new packaging deals with Kinsus, Samsung, and SPIL.", verbatim_quote: "In Q3, our purchase commitments increased to $390 billion, reflecting our confidence in the long-term sustainability of demand for NVIDIA infrastructure.", speaker: "Colette Kress, Interim CEO & CFO" },
+      { topic: "Neoclouds & Financing", mention_count: 19, sentiment_score: 2, key_takeaway: "ACI&E revenue nearly tripled YoY to $47B, but analysts scrutinized NVIDIA's $118B in guarantees and new disclosures requiring neoclouds to secure financing first.", verbatim_quote: "Our guarantee, for most of these, are really about when they are ready to go, particularly when we think about our one in terms of Portsmouth, in terms of what we could do.", speaker: "Colette Kress, Interim CEO & CFO" },
+      { topic: "Agentic AI & Open Models", mention_count: 17, sentiment_score: 8, key_takeaway: "Agentic workloads now drive ~80% of tokens on OpenRouter, accelerating demand for Vera CPUs and NVIDIA's acquisition of Hugging Face.", verbatim_quote: "AI adoption and weekly token volume on OpenRouter have surged 35x year-over-year and 3.5x in just these past three months. Agentic workloads now account for approximately 80% of tokens.", speaker: "Colette Kress, Interim CEO & CFO" },
+      { topic: "Gross Margin & Export Rules", mention_count: 14, sentiment_score: -2, key_takeaway: "Q4 gross margins are guided to bottom at 71-72% before recovering in FY28, while new U.S. export controls and zero China Hopper shipments remain watchpoints.", verbatim_quote: "We expect Q4 to mark the bottom of gross margins before improving to the 72% to 73% range in fiscal year '28.", speaker: "Colette Kress, Interim CEO & CFO" },
+      { topic: "CEO Transition & Oversight", mention_count: 11, sentiment_score: -3, key_takeaway: "Jensen Huang resigned on Nov 12; Colette Kress is Interim CEO while the Board searches for a permanent replacement and bans Q&A on the investigation.", verbatim_quote: "We will not be addressing or taking questions on today's call regarding the circumstances of Jensen's resignation and the ongoing investigation.", speaker: "Harvey C. Jones, Chairman of the Board" }
+    ];
+
+    const qaData = [
+      { analyst_name: "Joseph Moore", firm: "Morgan Stanley", topic: "FY28 75% Growth Raise", question_summary: "Asked what gives confidence to raise FY28 growth to 75% despite wafer constraints, and if demand is still ~100% under new BIS rules.", management_directness: "Partial Answer", reasoning: "Kress confirmed demand and additional supply support 75%, but said they are still studying new export controls and skipped the 100% demand figure.", executive_quote: "Additionally, we did look at an assessment in terms of the current export controls, and we're still going to spend some time studying those to see the difficult pieces of it." },
+      { analyst_name: "Timothy Arcuri", firm: "UBS", topic: "Long-Term Margin Power", question_summary: "Asked if NVIDIA would accept gross margin compression to defend against custom ASICs and compute-efficiency KPIs.", management_directness: "Partial Answer", reasoning: "Kress reiterated Q4's 71-72% bottom and FY28's 72-73% target, but deferred long-term pricing and compression trade-offs to the future.", executive_quote: "What we provided here in Q4 is our bottom. If you recall, that was our bottom as we honored many of the different POs that we had already received from our customers, and we just wanted to make sure that that was held solid as we moved to a new pricing, as we moved into the new year." },
+      { analyst_name: "Ben Reitzes", firm: "Melius Research", topic: "2028 Slowdown Fears", question_summary: "Asked about fears of a 2028 slowdown due to government and policy shifts after the election.", management_directness: "Partial Answer", reasoning: "Kress emphasized ongoing agentic AI demand carrying into 2028 and community alignment, without detailing specific government discussions.", executive_quote: "But I think the demand and what we have in terms of agentic will continue, not only in the '27 perspective but moving to the '28 as well, as we'll continue to carry over the amount of demand that's in front of us." },
+      { analyst_name: "Joshua Buchalter", firm: "TD Cowen", topic: "Capacity Allocation", question_summary: "Asked if allocation is shifting across hyperscalers, AI labs (15%), and neoclouds, and how large AI labs could grow.", management_directness: "Partial Answer", reasoning: "Kress detailed readiness criteria and uniform pricing, but did not state how large the AI labs revenue bucket could grow over time.", executive_quote: "It is not anything in terms of any types of different pricing. All are getting the same pricing. That is super important for us, and we just need to assure that they are ready on their side in terms of being able to accept the compute." },
+      { analyst_name: "Vivek Arya", firm: "BofA Securities", topic: "CEO Transition & Moats", question_summary: "Asked what remains durable and what could change during the leadership transition.", management_directness: "Direct Answer", reasoning: "Kress affirmed employee retention, business-as-usual execution, and TSMC support, while Chairman Harvey Jones detailed the internal/external CEO search.", executive_quote: "From a business perspective, it's business as usual. We've engaged with our customers, we've engaged with our suppliers, our partners; they're all 100% up behind us." },
+      { analyst_name: "C.J. Muse", firm: "Cantor Fitzgerald", topic: "Vendor Financing Appetite", question_summary: "Asked for an update on NVIDIA's appetite for future vendor financing in ACI&E and implications for neoclouds.", management_directness: "Direct Answer", reasoning: "Kress directly stated future financing will prioritize land, power, and shell assets alongside IG customer prepayments and financing funds.", executive_quote: "The most important part of the financing that we would probably review but have to review in detail to make sure it is the right thing, is focusing on land, power, shell." },
+      { analyst_name: "Stacy Rasgon", firm: "Bernstein Research", topic: "Conditional Guarantees", question_summary: "Asked if new CFO commentary wording—that neocloud guarantees require them to secure financing first—is a new policy.", management_directness: "Direct Answer", reasoning: "Kress directly clarified it is not a policy change, explaining guarantees activate only once partners raise capital and build the data center.", executive_quote: "Is it new? No. Did we change anything? No. What this is only saying is that we wanted to make sure that the clarity, there was other communication in another part that would have already communicated this, but we just wanted to make sure it was very clear as we had been receiving some of the questions on how that exactly worked." },
+      { analyst_name: "James Schneider", firm: "Goldman Sachs", topic: "Buybacks vs. Financing", question_summary: "Asked if customer financing hurdle rates changed and how buybacks are sequenced against partner financing.", management_directness: "Direct Answer", reasoning: "Kress ranked supplier prepayments as top priority, noted selective customer guarantees, and affirmed executing the $150B buyback boost by FY28.", executive_quote: "The top priority is going to be our suppliers. Our suppliers are working feverishly to build more demand for us." }
+    ];
+
+    const kpiData = [
+      { metric_name: "Q4 FY27 Revenue Guidance", value_or_range: "$130B (±3%)", direction_vs_prior: "Raised", verbatim_quote: "Total revenue is expected to be $130 billion, plus or minus 3%." },
+      { metric_name: "FY28 Revenue Growth", value_or_range: "~75% YoY", direction_vs_prior: "Raised", verbatim_quote: "As mentioned earlier, we now expect fiscal 2028 revenue to grow approximately 75% off what is now a higher fiscal '27 base." },
+      { metric_name: "FY28 Gross Margin Outlook", value_or_range: "72% – 73%", direction_vs_prior: "Maintained", verbatim_quote: "We expect Q4 to mark the bottom of gross margins before improving to the 72% to 73% range in fiscal year '28." },
+      { metric_name: "Q4 FY27 Gross Margin", value_or_range: "71% – 72%", direction_vs_prior: "Maintained", verbatim_quote: "GAAP and non-GAAP gross margins are expected to be between 71% and 72%, consistent with the outlook we provided last quarter." },
+      { metric_name: "Q4 Non-GAAP OpEx", value_or_range: "~$10.7 Billion", direction_vs_prior: "Raised", verbatim_quote: "GAAP and non-GAAP operating expenses are expected to be approximately $11 billion and $10.7 billion, respectively, impacted by the additional week and transition-related costs." },
+      { metric_name: "Purchase Commitments", value_or_range: "$390 Billion", direction_vs_prior: "Raised", verbatim_quote: "In Q3, our purchase commitments increased to $390 billion, reflecting our confidence in the long-term sustainability of demand for NVIDIA infrastructure." },
+      { metric_name: "Buyback Authorization Boost", value_or_range: "+$150B ($227B left)", direction_vs_prior: "Raised", verbatim_quote: "During the quarter, we authorized an additional $150 billion increase to our share repurchase program, the largest in history, and we exited Q3 with $227 billion remaining under our authorization." },
+      { metric_name: "China Hopper Sales (Q4)", value_or_range: "$0 (Discontinued)", direction_vs_prior: "Lowered", verbatim_quote: "Our guidance does not have any licensed Hopper Data Center products included, and we are no longer shipping licensed Hopper Data Center products to China." }
+    ];
+
+    // 1. Bubble Chart
+    let selectedIndex = 0;
+    const bubbleLabelsPlugin = {
+      id: "bubbleLabels",
+      afterDatasetsDraw(chart) {
+        const { ctx, scales: { x } } = chart;
+        ctx.save();
+        const zeroX = x.getPixelForValue(0);
+        ctx.beginPath();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = "rgba(156, 163, 175, 0.3)";
+        ctx.moveTo(zeroX, chart.chartArea.top);
+        ctx.lineTo(zeroX, chart.chartArea.bottom);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const meta = chart.getDatasetMeta(0);
+        const isMobile = window.innerWidth < 600;
+        ctx.font = `600 ${isMobile ? "10px" : "12px"} -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif`;
+        ctx.textAlign = "center";
+        meta.data.forEach((el, idx) => {
+          ctx.fillStyle = idx === selectedIndex ? "#ffffff" : "#d1d5db";
+          ctx.fillText(topics[idx].topic, el.x, el.y - el.options.radius - 7);
+        });
+        ctx.restore();
+      }
+    };
+
+    const topicChart = new Chart(document.getElementById("topicChart").getContext("2d"), {
+      type: "bubble",
+      data: {
+        datasets: [{
+          data: topics.map(t => ({ x: t.sentiment_score, y: t.mention_count, r: Math.max(12, t.mention_count * 1.05) })),
+          backgroundColor: topics.map((t, i) => t.sentiment_score >= 0 ? (i === 0 ? "rgba(16,185,129,0.8)" : "rgba(16,185,129,0.35)") : "rgba(244,63,94,0.35)"),
+          borderColor: topics.map((t, i) => i === 0 ? "#fff" : (t.sentiment_score >= 0 ? "#10b981" : "#f43f5e")),
+          borderWidth: topics.map((_, i) => i === 0 ? 2.5 : 1.5)
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 26, right: 35, left: 20, bottom: 8 } },
+        onClick: (_, els) => { if (els.length > 0) selectTopic(els[0].index); },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#1f2937",
+            titleColor: "#ffffff",
+            bodyColor: "#d1d5db",
+            borderColor: "#374151",
+            borderWidth: 1,
+            padding: 12,
+            displayColors: false,
+            callbacks: {
+              title: (items) => topics[items[0].dataIndex].topic,
+              label: (item) => {
+                const t = topics[item.dataIndex];
+                return [
+                  `Sentiment: ${t.sentiment_score > 0 ? "+" : ""}${t.sentiment_score}/10  |  ~${t.mention_count} mentions`,
+                  ""
+                ];
+              },
+              afterBody: (items) => {
+                const text = topics[items[0].dataIndex].key_takeaway;
+                return text.match(/.{1,46}(\s|$)/g).map(s => s.trim());
+              }
+            }
+          }
+        },
+        scales: {
+          x: { min: -10, max: 10, title: { display: true, text: "← Bearish     Sentiment     Bullish →", color: "#9ca3af" }, grid: { color: "rgba(255,255,255,0.05)" }, ticks: { color: "#9ca3af" } },
+          y: { min: 0, max: 32, title: { display: true, text: "Mentions", color: "#9ca3af" }, grid: { color: "rgba(255,255,255,0.05)" }, ticks: { color: "#9ca3af" } }
+        }
+      },
+      plugins: [bubbleLabelsPlugin]
+    });
+
+    function selectTopic(idx) {
+      selectedIndex = idx;
+      const t = topics[idx];
+      document.getElementById("spotTitle").textContent = t.topic;
+      document.getElementById("spotMentions").textContent = `~${t.mention_count} mentions`;
+      const sEl = document.getElementById("spotSentiment");
+      sEl.textContent = `Sentiment: ${t.sentiment_score > 0 ? "+" : ""}${t.sentiment_score}/10`;
+      sEl.className = `badge ${t.sentiment_score >= 0 ? "bull" : "bear"}`;
+      document.getElementById("spotTakeaway").textContent = t.key_takeaway;
+      document.getElementById("spotQuote").textContent = `"${t.verbatim_quote}"`;
+      document.getElementById("spotSpeaker").textContent = `— ${t.speaker}`;
+
+      const ds = topicChart.data.datasets[0];
+      ds.backgroundColor = topics.map((it, i) => it.sentiment_score >= 0 ? (i === idx ? "rgba(16,185,129,0.8)" : "rgba(16,185,129,0.35)") : (i === idx ? "rgba(244,63,94,0.8)" : "rgba(244,63,94,0.35)"));
+      ds.borderColor = topics.map((it, i) => i === idx ? "#fff" : (it.sentiment_score >= 0 ? "#10b981" : "#f43f5e"));
+      ds.borderWidth = topics.map((_, i) => i === idx ? 2.5 : 1.5);
+      topicChart.update();
+
+      const pills = document.getElementById("topicPills");
+      pills.innerHTML = "";
+      topics.forEach((it, i) => {
+        const b = document.createElement("button");
+        b.className = `pill ${i === idx ? "active" : ""}`;
+        b.textContent = it.topic;
+        b.onclick = () => selectTopic(i);
+        pills.appendChild(b);
+      });
+    }
+    selectTopic(0);
+
+    // 2. Sentiment Divergence Chart
+    new Chart(document.getElementById("divergenceChart").getContext("2d"), {
+      type: "bar",
+      data: {
+        labels: ["Prepared Remarks", "Analyst Q&A"],
+        datasets: [{
+          data: [7, 4],
+          backgroundColor: ["rgba(16, 185, 129, 0.75)", "rgba(245, 158, 11, 0.75)"],
+          borderColor: ["#10b981", "#f59e0b"],
+          borderWidth: 1.5,
+          borderRadius: 6,
+          barThickness: 28
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { min: -10, max: 10, grid: { color: "rgba(255,255,255,0.06)" }, ticks: { color: "#9ca3af" } },
+          y: { grid: { display: false }, ticks: { color: "#f3f4f6", font: { weight: "600" } } }
+        }
+      }
+    });
+
+    // 3. Q&A Doughnut & Audit Feed
+    new Chart(document.getElementById("qaDoughnutChart").getContext("2d"), {
+      type: "doughnut",
+      data: {
+        labels: ["Direct Answer", "Partial Answer", "Deflected"],
+        datasets: [{
+          data: [4, 4, 0],
+          backgroundColor: ["rgba(16,185,129,0.8)", "rgba(245,158,11,0.8)", "rgba(244,63,94,0.85)"],
+          borderColor: "#111827",
+          borderWidth: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "66%",
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    function renderQA(filter) {
+      const list = document.getElementById("qaList");
+      list.innerHTML = "";
+      const items = filter === "All" ? qaData : qaData.filter(q => q.management_directness === filter);
+      items.forEach(q => {
+        const badgeClass = q.management_directness === "Direct Answer" ? "bull" : (q.management_directness === "Partial Answer" ? "warn" : "bear");
+        const div = document.createElement("div");
+        div.className = "qa-item";
+        div.onclick = () => div.classList.toggle("open");
+        div.innerHTML = `
+          <div class="qa-top">
+            <div class="qa-analyst">${q.analyst_name} <span class="qa-firm">(${q.firm}) • ${q.topic}</span></div>
+            <span class="badge ${badgeClass}">${q.management_directness}</span>
+          </div>
+          <div class="qa-q">${q.question_summary}</div>
+          <div class="qa-details">
+            <div class="qa-reason"><strong>Why rated ${q.management_directness}:</strong> ${q.reasoning}</div>
+            <blockquote>"${q.executive_quote}"</blockquote>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function filterQA(filter, btn) {
+      document.querySelectorAll("#qaFilters .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderQA(filter);
+    }
+    renderQA("All");
+
+    // 4. KPI Grid
+    function renderKPIs(filter) {
+      const grid = document.getElementById("kpiGrid");
+      grid.innerHTML = "";
+      const items = filter === "All" ? kpiData : kpiData.filter(k => k.direction_vs_prior === filter);
+      items.forEach(k => {
+        const badgeClass = k.direction_vs_prior === "Raised" ? "bull" : (k.direction_vs_prior === "Lowered" ? "bear" : "neutral");
+        const div = document.createElement("div");
+        div.className = "kpi-card";
+        div.onclick = () => div.classList.toggle("open");
+        div.innerHTML = `
+          <div class="kpi-head">
+            <div class="kpi-name">${k.metric_name}</div>
+            <span class="badge ${badgeClass}">${k.direction_vs_prior}</span>
+          </div>
+          <div class="kpi-val">${k.value_or_range}</div>
+          <div class="kpi-hint">Click to read verbatim quote ↓</div>
+          <blockquote class="kpi-quote">"${k.verbatim_quote}"</blockquote>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function filterKPI(filter, btn) {
+      btn.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderKPIs(filter);
+    }
+    renderKPIs("All");
+  </script>
+</body>
+</html>

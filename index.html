@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAPL Q4 FY2026 Earnings Breakdown | EarningsKoala.ai</title>
+  <meta name="description" content="Interactive breakdown of Apple's Q4 FY2026 earnings call: management sentiment shifts, 20 analyst Q&A audits, and Q1 guidance targets." />
+
+  <!-- Social Preview Tags (for X, LinkedIn, YouTube) -->
+  <meta property="og:title" content="Apple Q4 Earnings Call: What Management Emphasized (and Dodged)" />
+  <meta property="og:description" content="Explore the interactive topic map, the 6-point Q&A tone drop, and every analyst question audited." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Apple Q4 Earnings Call: Interactive Breakdown" />
+  <meta name="twitter:description" content="Explore the interactive topic map, the 6-point Q&A tone drop, and every analyst question audited." />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #111827;
+      --card-inner: #161f30;
+      --border: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --bull: #10b981;
+      --bull-bg: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --bear: #f43f5e;
+      --bear-bg: rgba(244, 63, 94, 0.14);
+      --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px 16px 60px;
+      line-height: 1.5;
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .brand-sub { color: #6b7280; font-weight: 400; font-size: 13px; margin-left: 6px; }
+    @media (max-width: 600px) { .brand-sub { display: none; } }
+
+    .nav-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .nav-cta:hover { opacity: 0.9; }
+
+    /* S&P 500 Ticker Bar */
+    .ticker-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+    .ticker-bar::-webkit-scrollbar { display: none; }
+
+    .ticker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      transition: 0.15s;
+    }
+    .ticker-pill.live {
+      background: var(--bull-bg);
+      border-color: var(--bull);
+      color: #fff;
+    }
+    .ticker-pill:not(.live):hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--bull);
+      border-radius: 50%;
+    }
+
+    /* Typography & Cards */
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .label-free { color: var(--bull); background: var(--bull-bg); }
+    .label-deep { color: var(--accent); background: var(--accent-bg); }
+
+    h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    h2 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    @media (max-width: 600px) {
+      h1 { font-size: 20px; }
+      .card { padding: 16px !important; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* Pills & Badges */
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill {
+      background: #1f2937;
+      color: #d1d5db;
+      border: 1px solid #374151;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .pill:hover { border-color: var(--accent); color: #fff; }
+    .pill.active { background: var(--accent-bg); border-color: var(--accent); color: #fff; font-weight: 600; }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .badge.bull { color: var(--bull); background: var(--bull-bg); }
+    .badge.warn { color: var(--warn); background: var(--warn-bg); }
+    .badge.bear { color: var(--bear); background: var(--bear-bg); }
+    .badge.neutral { color: #d1d5db; background: #1f2937; }
+
+    blockquote {
+      background: rgba(255,255,255,0.03);
+      border-left: 3px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #e5e7eb;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .speaker {
+      margin-top: 6px;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Section Divider */
+    .section-divider {
+      margin: 34px 0 22px;
+      padding-top: 24px;
+      border-top: 1px dashed #374151;
+    }
+
+    /* Divergence Metric Box */
+    .div-stats {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      flex: 1;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 22px; font-weight: 800; margin-top: 2px; }
+
+    /* Q&A Feed */
+    .qa-list {
+      max-height: 440px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+    .qa-item {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .qa-item:hover { border-color: #4b5563; }
+    .qa-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .qa-analyst { font-size: 13px; font-weight: 700; color: #f3f4f6; }
+    .qa-firm { color: var(--muted); font-weight: 400; }
+    .qa-q { font-size: 13px; color: #d1d5db; }
+    .qa-details {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .qa-item.open .qa-details { display: block; }
+    .qa-reason { font-size: 12px; color: var(--muted); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .kpi-card:hover { border-color: var(--accent); }
+    .kpi-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .kpi-name { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .kpi-quote { display: none; }
+    .kpi-card.open .kpi-quote { display: block; }
+    .kpi-hint { font-size: 11px; color: var(--accent); }
+    .kpi-card.open .kpi-hint { display: none; }
+
+    /* Bottom CTA Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: 32px;
+    }
+    .cta-banner h2 { font-size: 22px; margin-bottom: 8px; }
+    .cta-banner p { color: #d1d5db; font-size: 14px; max-width: 560px; margin: 0 auto 20px; }
+    .cta-btn-lg {
+      display: inline-block;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+    }
+
+    footer {
+      text-align: center;
+      color: #6b7280;
+      font-size: 12px;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="brand">EarningsKoala<span>.ai</span><span class="brand-sub">| S&amp;P 500 Earnings Intelligence</span></div>
+      <a class="nav-cta" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">Get All S&amp;P 500 Calls →</a>
+    </nav>
+
+    <!-- S&P 500 Ticker Bar -->
+    <div class="ticker-bar">
+      <span class="ticker-pill live"><span class="live-dot"></span> AAPL (Free Sample)</span>
+      <a class="ticker-pill" style="border-color:#374151; color:#e5e7eb;" href="nvda.html">NVDA (Free)</a>
+      <a class="ticker-pill" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">🔒 MSFT</a>
+      <a class="ticker-pill" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">🔒 AMZN</a>
+      <a class="ticker-pill" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">🔒 META</a>
+      <a class="ticker-pill" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">🔒 TSLA</a>
+      <a class="ticker-pill" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">🔒 GOOGL</a>
+      <a class="ticker-pill" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">+ 493 S&amp;P 500 Tickers →</a>
+    </div>
+
+    <!-- CHART 1: Topic & Sentiment Bubble Map -->
+    <span class="section-label label-free">Live Interactive Sample • AAPL Q4 FY2026 • Nov 2, 2026</span>
+    <h1>1. What Apple Management Emphasized</h1>
+    <p class="subtitle">Bubble size &amp; height = mention frequency. Horizontal position = sentiment (-10 to +10). Tap any bubble or pill to read the exact quote.</p>
+
+    <div class="card">
+      <div style="position: relative; height: 350px; width: 100%;">
+        <canvas id="topicChart"></canvas>
+      </div>
+    </div>
+
+    <div class="pills" id="topicPills"></div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <div style="font-size:18px; font-weight:700;" id="spotTitle"></div>
+        <div style="display:flex; gap:8px;">
+          <span class="badge neutral" id="spotMentions"></span>
+          <span class="badge" id="spotSentiment"></span>
+        </div>
+      </div>
+      <p style="color:#e5e7eb; font-size:14px;" id="spotTakeaway"></p>
+      <blockquote>
+        <span id="spotQuote"></span>
+        <div class="speaker" id="spotSpeaker"></div>
+      </blockquote>
+    </div>
+
+    <!-- DEEP DIVE SECTION -->
+    <div class="section-divider">
+      <span class="section-label label-deep">Deep-Dive Analytics • AAPL Q4 FY2026</span>
+      <h1>Behind the Script: Tone Shifts, Analyst Pushback &amp; Guidance</h1>
+    </div>
+
+    <div class="grid-2">
+      <!-- CHART 2: Sentiment Divergence -->
+      <div class="card">
+        <h2>2. Prepared Remarks vs. Q&amp;A Tone Shift</h2>
+        <p class="subtitle">Scripted opening remarks vs. unscripted analyst Q&amp;A (-10 to +10).</p>
+        <div class="div-stats">
+          <div class="stat-box">
+            <div class="stat-label">Prepared Remarks</div>
+            <div class="stat-val" style="color: var(--bull);">+8 / 10</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Q&amp;A Session</div>
+            <div class="stat-val" style="color: var(--warn);">+2 / 10</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Tone Drop</div>
+            <div class="stat-val" style="color: var(--bear);">-6 pts</div>
+          </div>
+        </div>
+        <div style="position: relative; height: 150px; width: 100%; margin-bottom: 14px;">
+          <canvas id="divergenceChart"></canvas>
+        </div>
+        <p style="font-size: 13px; color: #d1d5db; background: var(--card-inner); padding: 12px; border-radius: 10px; border: 1px solid var(--border);">
+          Management sounded highly celebratory during prepared remarks, highlighting all-time fiscal records, the foldable iPhone Duo launch, and 24% Mac growth. In the Q&amp;A session, their tone turned noticeably more cautious as analysts pressed on unprecedented memory inflation, gross margin compression, and supply constraints.
+        </p>
+      </div>
+
+      <!-- CHART 3: Analyst Q&A Directness Doughnut -->
+      <div class="card">
+        <h2>3. Analyst Q&amp;A "Dodge" Breakdown</h2>
+        <p class="subtitle">20 analyst questions scored by how directly management answered.</p>
+        <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:14px;">
+          <div style="position: relative; height: 170px; width: 170px; flex-shrink:0;">
+            <canvas id="qaDoughnutChart"></canvas>
+          </div>
+          <div style="flex:1; min-width:160px; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; justify-content:space-between; font-size:13px;">
+              <span><span style="color:var(--bull);">●</span> Direct Answer</span><strong>8 (40%)</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:13px;">
+              <span><span style="color:var(--warn);">●</span> Partial Answer</span><strong>9 (45%)</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:13px;">
+              <span><span style="color:var(--bear);">●</span> Deflected</span><strong>3 (15%)</strong>
+            </div>
+          </div>
+        </div>
+        <p style="font-size: 12px; color: var(--muted);">Filter and click any question in the audit log below to inspect the exact executive quote.</p>
+      </div>
+    </div>
+
+    <!-- Q&A AUDIT LOG -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2>Analyst Q&amp;A Audit Log (20 Exchanges)</h2>
+        <div class="pills" style="margin-bottom:0;" id="qaFilters">
+          <button class="pill active" onclick="filterQA('All', this)">All (20)</button>
+          <button class="pill" onclick="filterQA('Deflected', this)">Deflected (3)</button>
+          <button class="pill" onclick="filterQA('Partial Answer', this)">Partial (9)</button>
+          <button class="pill" onclick="filterQA('Direct Answer', this)">Direct (8)</button>
+        </div>
+      </div>
+      <div class="qa-list" id="qaList"></div>
+    </div>
+
+    <!-- CHART 4: Guidance & KPI Scorecard -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2>4. Q1 FY27 Guidance &amp; Key KPIs Matrix</h2>
+          <p class="subtitle" style="margin-bottom:0;">Click any metric card to verify the exact verbatim quote from the call.</p>
+        </div>
+        <div class="pills" style="margin-bottom:0;">
+          <button class="pill active" onclick="filterKPI('All', this)">All (8)</button>
+          <button class="pill" onclick="filterKPI('Raised', this)">Raised (2)</button>
+          <button class="pill" onclick="filterKPI('Lowered', this)">Lowered (1)</button>
+          <button class="pill" onclick="filterKPI('Not Specified', this)">New / Other (5)</button>
+        </div>
+      </div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+    </div>
+
+    <!-- WAITLIST CTA BANNER -->
+    <div class="cta-banner">
+      <h2>Want this breakdown for every S&amp;P 500 earnings call?</h2>
+      <p>Stop reading 10,000-word transcripts. Get interactive topic maps, Q&amp;A dodge audits, and guidance trackers for all 500 S&amp;P companies every quarter.</p>
+      <a class="cta-btn-lg" href="https://tally.so/r/Yj4qKN" target="_blank" rel="noopener noreferrer">Join Early Access ($9/mo) →</a>
+    </div>
+
+    <footer>
+      Informational data visualization only — not investment or financial advice. Source: Apple Inc. Q4 FY2026 Earnings Call Transcript.
+    </footer>
+  </div>
+
+  <script>
+    const topics = [
+      { topic: "Siri AI & Intelligence", mention_count: 28, sentiment_score: 7, key_takeaway: "Management views Siri AI and on-device privacy as major long-term differentiators and upgrade drivers, though cloud inference costs are beginning to ramp.", verbatim_quote: "Siri AI marks a new chapter in AI at Apple. It is a completely reimagined assistant that is powerful, personal, private, and deeply relevant to our users' daily lives.", speaker: "John Ternus, CEO" },
+      { topic: "Memory Cost Inflation", mention_count: 22, sentiment_score: -7, key_takeaway: "Unprecedented memory price inflation is Apple's primary gross margin headwind for the December quarter, forcing reluctant product price increases.", verbatim_quote: "What we're seeing with memory pricing right now is unprecedented.", speaker: "John Ternus, CEO" },
+      { topic: "iPhone Duo & Lineup", mention_count: 18, sentiment_score: 8, key_takeaway: "iPhone revenue jumped 17% YoY to a September quarter record of $57.6B, bolstered by strong initial demand for the foldable iPhone Duo and 18 Pro.", verbatim_quote: "Turning to our lineup, iPhone revenue was $57.6 billion for the September quarter, up 17% from a year ago, despite supply constraints and FX headwinds.", speaker: "John Ternus, CEO" },
+      { topic: "Supply Chain Constraints", mention_count: 16, sentiment_score: -4, key_takeaway: "High demand and 2-nanometer node limits constrained iPhone, Mac, and iPad in Q4, with memory constraints continuing on Mac and iPad into December.", verbatim_quote: "During the September quarter, we experienced supply constraints on iPhone, Mac, and iPad, and this was driven by the high levels of demand.", speaker: "Sabih Khan, COO" },
+      { topic: "Services & iCloud+ Growth", mention_count: 15, sentiment_score: 7, key_takeaway: "Services hit an all-time revenue record of $31.6B, though Q1 growth is guided slightly lower at 8-9% due to FX and licensing headwinds.", verbatim_quote: "Services revenue set an all-time record of $31.6 billion, up 10% year-over-year, despite over 1.5 points of sequential FX headwinds.", speaker: "Kevan Parekh, CFO" },
+      { topic: "Greater China Recovery", mention_count: 9, sentiment_score: 8, key_takeaway: "After two years of declines, Greater China rebounded with 21% Q4 growth and 28% full-year growth driven by record iPhone upgraders and Mac demand.", verbatim_quote: "Revenue was up 21% during the September quarter, which was a quarterly record.", speaker: "John Ternus, CEO" }
+    ];
+
+    const qaData = [
+      { analyst_name: "Michael Ng", firm: "Goldman Sachs", topic: "iPhone 18 Lineup", question_summary: "Asked why the standard iPhone 18 was left out of the September launch lineup.", management_directness: "Deflected", reasoning: "CEO John Ternus cited Apple's policy against discussing future roadmaps without explaining the omission.", executive_quote: "Obviously, we don't make any comments about future roadmap, but we're excited about where we're at." },
+      { analyst_name: "David Vogt", firm: "UBS", topic: "Price vs. Volume Delta", question_summary: "Asked to unpack unit volume versus price increases in the December quarter outlook.", management_directness: "Deflected", reasoning: "CFO Kevan Parekh declined to break out price vs. volume detail, calling it too early to assess elasticity.", executive_quote: "We don't normally provide that level of detail or color as we look at the outlook, other than to say, again, we did guide to 7%-10% year-on-year." },
+      { analyst_name: "Ben Bollin", firm: "Cleveland Research", topic: "Post-December Supply", question_summary: "Asked where supply-demand balance sits and how Apple plans to reach equilibrium.", management_directness: "Deflected", reasoning: "COO Sabih Khan reiterated December Mac/iPad memory constraints and declined to provide an outlook beyond December.", executive_quote: "For the December quarter, we expect constraints on Mac and iPad, and it is primarily driven by memory, and that is because the demand has been higher than what we expected. Beyond December quarter, we are not providing an outlook." },
+      { analyst_name: "Erik Woodring", firm: "Morgan Stanley", topic: "Agentic AI Risks", question_summary: "Asked what role Siri AI plays in agentic AI and whether third-party agents threaten Services.", management_directness: "Partial Answer", reasoning: "Ternus discussed Siri's orchestrator architecture and privacy, but sidestepped the competitive risk to Services.", executive_quote: "As far as agentic capabilities, we think these are promising tools for users. We just want to make sure that users are aware of what they are giving access to." },
+      { analyst_name: "Amit Daryanani", firm: "Evercore", topic: "Device vs. AI Agent", question_summary: "Asked if the primary customer relationship could shift from device to AI agent and how mature Siri is.", management_directness: "Partial Answer", reasoning: "Ternus reiterated iPhone is the personal hub due to privacy, without assessing Siri's current maturity.", executive_quote: "Siri can tap into that and help you access it in a way that's very secure and private and that nobody else has access to. Even Apple doesn't have access to it." },
+      { analyst_name: "Ben Reitzes", firm: "Melius Research", topic: "Capital Allocation Policy", question_summary: "Asked what dropping the net cash neutral target means for M&A or moving to net debt.", management_directness: "Partial Answer", reasoning: "Parekh cited flexibility to optimize cash and debt independently without specifying M&A or net debt plans.", executive_quote: "We remain committed to our capital allocation philosophy, which is we're going to invest everything we need to invest in our business and return excess cash to shareholders." },
+      { analyst_name: "Ben Reitzes", firm: "Melius Research", topic: "Long-Term Services", question_summary: "Asked if Services growth can accelerate above 8-9% long term via AI.", management_directness: "Partial Answer", reasoning: "Parekh expressed broad optimism about the 2.5B installed base, avoiding a commitment to acceleration.", executive_quote: "We continue to feel really bullish about all the different elements as we look ahead to the longer arc of time." },
+      { analyst_name: "Wamsi Mohan", firm: "Bank of America", topic: "Siri AI Compute Costs", question_summary: "Asked for the Siri AI token split across on-device, Private Cloud Compute, and GCP.", management_directness: "Partial Answer", reasoning: "Parekh noted it's too early to predict usage mix or compute spend and did not address GCP.", executive_quote: "The mix of that is still very early days, so it is hard to predict exactly what the mix of those costs are going to look like." },
+      { analyst_name: "Samik Chatterjee", firm: "JPMorgan", topic: "iPhone Duo Supply", question_summary: "Asked about iPhone Duo bottlenecks and when supply and demand will balance.", management_directness: "Partial Answer", reasoning: "Khan confirmed iPhone Duo is constrained and ramping well, but said timing for balance is unpredictable.", executive_quote: "iPhone Duo is constrained as of today. The ramp is going well, and we are working hard to get this revolutionary new product into the hands of our customers as quickly as possible." },
+      { analyst_name: "Samik Chatterjee", firm: "JPMorgan", topic: "Quantifying Supply Impact", question_summary: "Asked whether supply constraints are worsening and to quantify the revenue impact.", management_directness: "Partial Answer", reasoning: "Khan named the bottlenecks (2nm in Q4, memory in Q1), but did not quantify the dollar revenue impact.", executive_quote: "For the December quarter, we expect constraints on Mac and iPad, primarily driven by memory, as demand has been higher than what we expected." },
+      { analyst_name: "Krish Sankar", firm: "TD Cowen", topic: "OS vs. App Agents", question_summary: "Asked how OS-level agentic Siri evolves against competing app-based AI agents.", management_directness: "Partial Answer", reasoning: "Ternus repeated Siri's orchestrator architecture and privacy focus without comparing to app-based rivals.", executive_quote: "As I said before, Siri right now is primarily request-based, and as we talked about before, it is built on a modern orchestrator-driven architecture." },
+      { analyst_name: "Richard Kramer", firm: "Arete Research", topic: "China Growth Sustainability", question_summary: "Asked what drove Greater China's 28% FY26 recovery and whether it is sustainable.", management_directness: "Partial Answer", reasoning: "Ternus detailed share gains and attributed success to great products, without addressing future sustainability.", executive_quote: "Taking a step back, Greater China was up 28% for the full year." },
+      { analyst_name: "Michael Ng", firm: "Goldman Sachs", topic: "iCloud+ Monetization", question_summary: "Asked about iCloud+ attach rate tailwinds and Apple Intelligence monetization.", management_directness: "Direct Answer", reasoning: "Ternus confirmed record cloud revenue and future paid capacity tiers for server-side Siri AI features.", executive_quote: "There's going to be some usage limits on features that rely on server-side models, which include Siri AI and intelligent photo editing and some other things like that. Anyone who needs greater capacity will be able to purchase expanded access in the future." },
+      { analyst_name: "Erik Woodring", firm: "Morgan Stanley", topic: "Services Growth Durability", question_summary: "Asked about Services growth durability given the 8-9% December guide and App Store headwinds.", management_directness: "Direct Answer", reasoning: "Parekh broke down FX, mobile gaming, and third-party licensing headwinds alongside installed base drivers.", executive_quote: "As we move ahead, we expect services growth to be between 8%-9%, as I mentioned in the prepared remarks, in the December quarter..." },
+      { analyst_name: "Amit Daryanani", firm: "Evercore", topic: "Gross Margin Bridge", question_summary: "Asked to separate the ~140 bps December gross margin drop between memory, mix, and Siri AI.", management_directness: "Direct Answer", reasoning: "Parekh and Ternus attributed most of the drop to memory and detailed carry-in inventory and Siri AI accounting.", executive_quote: "We expect most of that decline to be driven by higher memory costs, and I'll give John kind of the mic here to give you perspective on that..." },
+      { analyst_name: "Wamsi Mohan", firm: "Bank of America", topic: "Memory Procurement", question_summary: "Asked if Apple is changing memory procurement and whether device pricing remains dynamic.", management_directness: "Direct Answer", reasoning: "Khan cited a $33B jump in purchase obligations and Parekh confirmed reluctant price hikes.", executive_quote: "We did reluctantly make the decision to change pricing on a number of our products, starting with the iPad and Mac in the June timeframe, and then iPhone more recently in September." },
+      { analyst_name: "Krish Sankar", firm: "TD Cowen", topic: "Memory Margin & LTAs", question_summary: "Asked if memory inflation is a 1-2 pt margin hit and if Apple is signing LTAs.", management_directness: "Direct Answer", reasoning: "Khan cited the $33B purchase obligation jump and Parekh confirmed the ~1-pt Q4 margin hit was all memory.", executive_quote: "As we said earlier, we are continuing to work to improve supply, and you'll see that our manufacturing purchase obligations have increased by $33 billion from the June to the September quarter." },
+      { analyst_name: "David Vogt", firm: "UBS", topic: "OpEx Growth Moderation", question_summary: "Asked what is driving the moderation in OpEx/R&D growth entering Q1 FY2027.", management_directness: "Direct Answer", reasoning: "Parekh confirmed 11-13% OpEx growth driven by AI R&D while noting moderation from FY26 levels.", executive_quote: "For the December quarter, we do expect OpEx to grow between 11% and 13% year-over-year, which is driven by increased and continued investment in R&D, in particular AI." },
+      { analyst_name: "Richard Kramer", firm: "Arete Research", topic: "Unified OS Strategy", question_summary: "Asked if bringing Touch and Dynamic Island to MacBook Pro signals unifying macOS and iOS.", management_directness: "Direct Answer", reasoning: "Ternus directly stated Apple has no fundamental OS unification changes planned.", executive_quote: "We don't have any fundamentally different changes that we're planning right now, nor would we talk about it anyway." },
+      { analyst_name: "Ben Bollin", firm: "Cleveland Research", topic: "Affordability & Trade-Ins", question_summary: "Asked about affordability programs and trade-ins amid higher device prices.", management_directness: "Direct Answer", reasoning: "Ternus acknowledged memory price pressure and highlighted investments in the Apple Upgrade Program.", executive_quote: "It has been great to see the success of the products, and we have been investing in programs like the Apple Upgrade Program, which is a great way to help affordability." }
+    ];
+
+    const kpiData = [
+      { metric_name: "Q1 FY27 Total Revenue Growth", value_or_range: "7% – 10% YoY", direction_vs_prior: "Not Specified", verbatim_quote: "We expect our December quarter total company revenue to grow between 7% and 10% year-over-year, which reflects our best view of constrained supply." },
+      { metric_name: "Q1 FY27 Services Growth", value_or_range: "8% – 9% YoY", direction_vs_prior: "Not Specified", verbatim_quote: "We expect services revenue to grow between 8% and 9% year-over-year in the December quarter." },
+      { metric_name: "Q1 FY27 Gross Margin", value_or_range: "45% – 46%", direction_vs_prior: "Lowered", verbatim_quote: "We expect gross margin to be between 45% and 46%." },
+      { metric_name: "Q1 FY27 Operating Expenses", value_or_range: "$20.4B – $20.8B", direction_vs_prior: "Raised", verbatim_quote: "We expect operating expenses to be between $20.4 billion and $20.8 billion." },
+      { metric_name: "Manufacturing Purchase Obligations", value_or_range: "+$33 Billion", direction_vs_prior: "Raised", verbatim_quote: "As we work to improve supply, our manufacturing purchase obligations have increased by $33 billion from June to the September quarter, which you will see in our annual filing when it comes out tomorrow." },
+      { metric_name: "Q1 FY27 OI&E", value_or_range: "~$300 Million", direction_vs_prior: "Not Specified", verbatim_quote: "We expect OI&E to be around $300 million, excluding any potential impact from the mark-to-market of minority investments, and our tax rate to be around 17%." },
+      { metric_name: "Q1 FY27 Tax Rate", value_or_range: "~17%", direction_vs_prior: "Not Specified", verbatim_quote: "We expect OI&E to be around $300 million, excluding any potential impact from the mark-to-market of minority investments, and our tax rate to be around 17%." },
+      { metric_name: "Quarterly Cash Dividend", value_or_range: "$0.27 / share", direction_vs_prior: "Not Specified", verbatim_quote: "Finally, today, our board of directors has declared a cash dividend of $0.27 per share of common stock payable on November 16, 2026, to shareholders of record as of November 12, 2026." }
+    ];
+
+    // 1. Bubble Chart
+    let selectedIndex = 0;
+    const bubbleLabelsPlugin = {
+      id: "bubbleLabels",
+      afterDatasetsDraw(chart) {
+        const { ctx, scales: { x } } = chart;
+        ctx.save();
+        const zeroX = x.getPixelForValue(0);
+        ctx.beginPath();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = "rgba(156, 163, 175, 0.3)";
+        ctx.moveTo(zeroX, chart.chartArea.top);
+        ctx.lineTo(zeroX, chart.chartArea.bottom);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const meta = chart.getDatasetMeta(0);
+        const isMobile = window.innerWidth < 600;
+        ctx.font = `600 ${isMobile ? "10px" : "12px"} -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif`;
+        ctx.textAlign = "center";
+        meta.data.forEach((el, idx) => {
+          ctx.fillStyle = idx === selectedIndex ? "#ffffff" : "#d1d5db";
+          ctx.fillText(topics[idx].topic, el.x, el.y - el.options.radius - 7);
+        });
+        ctx.restore();
+      }
+    };
+
+    const topicChart = new Chart(document.getElementById("topicChart").getContext("2d"), {
+      type: "bubble",
+      data: {
+        datasets: [{
+          data: topics.map(t => ({ x: t.sentiment_score, y: t.mention_count, r: Math.max(12, t.mention_count * 1.05) })),
+          backgroundColor: topics.map((t, i) => t.sentiment_score >= 0 ? (i === 0 ? "rgba(16,185,129,0.8)" : "rgba(16,185,129,0.35)") : "rgba(244,63,94,0.35)"),
+          borderColor: topics.map((t, i) => i === 0 ? "#fff" : (t.sentiment_score >= 0 ? "#10b981" : "#f43f5e")),
+          borderWidth: topics.map((_, i) => i === 0 ? 2.5 : 1.5)
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 26, right: 30, left: 16, bottom: 8 } },
+        onClick: (_, els) => { if (els.length > 0) selectTopic(els[0].index); },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#1f2937",
+            titleColor: "#ffffff",
+            bodyColor: "#d1d5db",
+            borderColor: "#374151",
+            borderWidth: 1,
+            padding: 12,
+            displayColors: false,
+            callbacks: {
+              title: (items) => topics[items[0].dataIndex].topic,
+              label: (item) => {
+                const t = topics[item.dataIndex];
+                return [
+                  `Sentiment: ${t.sentiment_score > 0 ? "+" : ""}${t.sentiment_score}/10  |  ~${t.mention_count} mentions`,
+                  ""
+                ];
+              },
+              afterBody: (items) => {
+                const text = topics[items[0].dataIndex].key_takeaway;
+                return text.match(/.{1,46}(\s|$)/g).map(s => s.trim());
+              }
+            }
+          }
+        },
+        scales: {
+          x: { min: -10, max: 10, title: { display: true, text: "← Bearish     Sentiment     Bullish →", color: "#9ca3af" }, grid: { color: "rgba(255,255,255,0.05)" }, ticks: { color: "#9ca3af" } },
+          y: { min: 0, max: 35, title: { display: true, text: "Mentions", color: "#9ca3af" }, grid: { color: "rgba(255,255,255,0.05)" }, ticks: { color: "#9ca3af" } }
+        }
+      },
+      plugins: [bubbleLabelsPlugin]
+    });
+
+    function selectTopic(idx) {
+      selectedIndex = idx;
+      const t = topics[idx];
+      document.getElementById("spotTitle").textContent = t.topic;
+      document.getElementById("spotMentions").textContent = `~${t.mention_count} mentions`;
+      const sEl = document.getElementById("spotSentiment");
+      sEl.textContent = `Sentiment: ${t.sentiment_score > 0 ? "+" : ""}${t.sentiment_score}/10`;
+      sEl.className = `badge ${t.sentiment_score >= 0 ? "bull" : "bear"}`;
+      document.getElementById("spotTakeaway").textContent = t.key_takeaway;
+      document.getElementById("spotQuote").textContent = `"${t.verbatim_quote}"`;
+      document.getElementById("spotSpeaker").textContent = `— ${t.speaker}`;
+
+      const ds = topicChart.data.datasets[0];
+      ds.backgroundColor = topics.map((it, i) => it.sentiment_score >= 0 ? (i === idx ? "rgba(16,185,129,0.8)" : "rgba(16,185,129,0.35)") : (i === idx ? "rgba(244,63,94,0.8)" : "rgba(244,63,94,0.35)"));
+      ds.borderColor = topics.map((it, i) => i === idx ? "#fff" : (it.sentiment_score >= 0 ? "#10b981" : "#f43f5e"));
+      ds.borderWidth = topics.map((_, i) => i === idx ? 2.5 : 1.5);
+      topicChart.update();
+
+      const pills = document.getElementById("topicPills");
+      pills.innerHTML = "";
+      topics.forEach((it, i) => {
+        const b = document.createElement("button");
+        b.className = `pill ${i === idx ? "active" : ""}`;
+        b.textContent = it.topic;
+        b.onclick = () => selectTopic(i);
+        pills.appendChild(b);
+      });
+    }
+    selectTopic(0);
+
+    // 2. Sentiment Divergence Chart
+    new Chart(document.getElementById("divergenceChart").getContext("2d"), {
+      type: "bar",
+      data: {
+        labels: ["Prepared Remarks", "Analyst Q&A"],
+        datasets: [{
+          data: [8, 2],
+          backgroundColor: ["rgba(16, 185, 129, 0.75)", "rgba(245, 158, 11, 0.75)"],
+          borderColor: ["#10b981", "#f59e0b"],
+          borderWidth: 1.5,
+          borderRadius: 6,
+          barThickness: 28
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { min: -10, max: 10, grid: { color: "rgba(255,255,255,0.06)" }, ticks: { color: "#9ca3af" } },
+          y: { grid: { display: false }, ticks: { color: "#f3f4f6", font: { weight: "600" } } }
+        }
+      }
+    });
+
+    // 3. Q&A Doughnut & Audit Feed
+    new Chart(document.getElementById("qaDoughnutChart").getContext("2d"), {
+      type: "doughnut",
+      data: {
+        labels: ["Direct Answer", "Partial Answer", "Deflected"],
+        datasets: [{
+          data: [8, 9, 3],
+          backgroundColor: ["rgba(16,185,129,0.8)", "rgba(245,158,11,0.8)", "rgba(244,63,94,0.85)"],
+          borderColor: "#111827",
+          borderWidth: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "66%",
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    function renderQA(filter) {
+      const list = document.getElementById("qaList");
+      list.innerHTML = "";
+      const items = filter === "All" ? qaData : qaData.filter(q => q.management_directness === filter);
+      items.forEach(q => {
+        const badgeClass = q.management_directness === "Direct Answer" ? "bull" : (q.management_directness === "Partial Answer" ? "warn" : "bear");
+        const div = document.createElement("div");
+        div.className = "qa-item";
+        div.onclick = () => div.classList.toggle("open");
+        div.innerHTML = `
+          <div class="qa-top">
+            <div class="qa-analyst">${q.analyst_name} <span class="qa-firm">(${q.firm}) • ${q.topic}</span></div>
+            <span class="badge ${badgeClass}">${q.management_directness}</span>
+          </div>
+          <div class="qa-q">${q.question_summary}</div>
+          <div class="qa-details">
+            <div class="qa-reason"><strong>Why rated ${q.management_directness}:</strong> ${q.reasoning}</div>
+            <blockquote>"${q.executive_quote}"</blockquote>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function filterQA(filter, btn) {
+      document.querySelectorAll("#qaFilters .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderQA(filter);
+    }
+    renderQA("All");
+
+    // 4. KPI Grid
+    function renderKPIs(filter) {
+      const grid = document.getElementById("kpiGrid");
+      grid.innerHTML = "";
+      const items = filter === "All" ? kpiData : kpiData.filter(k => k.direction_vs_prior === filter);
+      items.forEach(k => {
+        const badgeClass = k.direction_vs_prior === "Raised" ? "bull" : (k.direction_vs_prior === "Lowered" ? "bear" : "neutral");
+        const div = document.createElement("div");
+        div.className = "kpi-card";
+        div.onclick = () => div.classList.toggle("open");
+        div.innerHTML = `
+          <div class="kpi-head">
+            <div class="kpi-name">${k.metric_name}</div>
+            <span class="badge ${badgeClass}">${k.direction_vs_prior}</span>
+          </div>
+          <div class="kpi-val">${k.value_or_range}</div>
+          <div class="kpi-hint">Click to read verbatim quote ↓</div>
+          <blockquote class="kpi-quote">"${k.verbatim_quote}"</blockquote>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function filterKPI(filter, btn) {
+      btn.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderKPIs(filter);
+    }
+    renderKPIs("All");
+  </script>
+</body>
+</html>
